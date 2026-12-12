@@ -3,8 +3,13 @@ import type { Metadata } from 'next';
 export type Lang = 'en' | 'ar';
 export type Page = '' | 'features' | 'support' | 'contact' | 'privacy';
 
-export const base = '/wivimo-site';
-const origin = 'https://abdalrhmanreda.github.io';
+// Vercel serves the site from the root of its domain and without .html in page
+// addresses. GitHub Pages serves it from /wivimo-site, with .html.
+const onVercel = Boolean(process.env.VERCEL);
+export const base = onVercel ? '' : '/wivimo-site';
+const origin = onVercel
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'wivimo.vercel.app'}`
+  : 'https://abdalrhmanreda.github.io';
 
 /** Set to the Google Play link once Wivimo is live there. */
 export const playUrl: string | null = null;
@@ -13,8 +18,10 @@ export const playUrl: string | null = null;
 export const href = (lang: Lang, page: Page) =>
   lang === 'ar' ? `/ar${page && `/${page}`}` : `/${page}`;
 
-const publicUrl = (lang: Lang, page: Page) =>
-  `${origin}${base}/${lang === 'ar' ? 'ar/' : ''}${page && `${page}.html`}`;
+const publicUrl = (lang: Lang, page: Page) => {
+  if (onVercel) return `${origin}${href(lang, page)}`;
+  return `${origin}${base}/${lang === 'ar' ? 'ar/' : ''}${page && `${page}.html`}`;
+};
 
 export function meta(lang: Lang, page: Page, title: string, description: string): Metadata {
   const fullTitle = page ? `${title} | Wivimo` : title;

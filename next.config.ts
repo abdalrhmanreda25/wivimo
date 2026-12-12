@@ -1,10 +1,11 @@
 import type { NextConfig } from 'next';
+import { base } from './lib/site';
 
-// Static files for GitHub Pages. Leave trailingSlash off: Google Play links to
+// Static files for Vercel and GitHub Pages. Leave trailingSlash off: Google Play links to
 // /privacy.html, and turning it on would move that page.
 const config: NextConfig = {
   output: 'export',
-  basePath: '/wivimo-site',
+  basePath: base,
   images: { unoptimized: true },
 };
 
