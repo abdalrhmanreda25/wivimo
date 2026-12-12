@@ -44,7 +44,7 @@ export default function EnPrivacy() {
 <h2>If you contact us</h2>
 <p>If you write to us, we receive what you send and use it only to reply and fix problems. Messages posted on GitHub are public. Never send passwords.</p>
 <h2>This website</h2>
-<p>These pages do not use cookies or analytics. They are hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<p>These pages do not use cookies or analytics. They are hosted on Vercel, and Vercel may log visitors' IP addresses for security. See <a href="https://vercel.com/legal/privacy-notice">Vercel's privacy notice</a>.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we will update this page and the date at the top.</p>
 <h2>Questions</h2>

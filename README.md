@@ -1,6 +1,6 @@
 # Wivimo website
 
-The website for the Wivimo app, in English and Arabic: home, features, support, contact and privacy policy. Built with Next.js and exported as static files for GitHub Pages. It uses no cookies, analytics or third-party scripts.
+The website for the Wivimo app, in English and Arabic: home, features, support, contact and privacy policy. Built with Next.js and exported as static files, hosted on Vercel. It uses no cookies, analytics or third-party scripts.
 
 ```bash
 npm install
