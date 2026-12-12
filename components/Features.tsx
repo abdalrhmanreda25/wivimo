@@ -8,12 +8,17 @@ export function Features({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const r = t.routers;
   return (
-    <Shell lang={lang} page="features">
-      <section className="intro wrap">
-        <h1>{t.features.title}</h1>
-        <p className="lead">{t.features.body}</p>
-        <p><a className="more" href="#routers">{t.features.check}</a></p>
-      </section>
+    <Shell
+      lang={lang}
+      page="features"
+      lead={
+        <section className="intro wrap">
+          <h1>{t.features.title}</h1>
+          <p className="lead">{t.features.body}</p>
+          <p><a className="more" href="#routers">{t.features.check}</a></p>
+        </section>
+      }
+    >
       <Blocks lang={lang} />
       <section className="routers wrap" id="routers">
         <h2>{r.title}</h2>
@@ -30,7 +35,7 @@ export function Features({ lang }: { lang: Lang }) {
                 <tr key={row}>
                   <th scope="row">{row}</th>
                   {[...support[i]].map((v, c) => (
-                    <td key={r.names[c]} className={v}>{v === 'y' ? r.yes : v === 'b' ? r.beta : r.no}</td>
+                    <td key={r.names[c]} className={v}><span>{v === 'y' ? r.yes : v === 'b' ? r.beta : r.no}</span></td>
                   ))}
                 </tr>
               ))}

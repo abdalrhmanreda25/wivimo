@@ -5,6 +5,7 @@ export type Page = '' | 'features' | 'support' | 'contact' | 'privacy';
 
 // Vercel serves the site from the root of its domain and without .html in page
 // addresses. GitHub Pages serves it from /wivimo-site, with .html.
+// Read `base` only in server components: the browser can't see process.env.VERCEL.
 const onVercel = Boolean(process.env.VERCEL);
 export const base = onVercel ? '' : '/wivimo-site';
 const origin = onVercel

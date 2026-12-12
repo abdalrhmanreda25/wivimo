@@ -17,11 +17,13 @@ export default function EnPrivacy() {
 <ul>
 <li><strong>Your router and home network:</strong> to sign in, find devices and make the changes you ask for. Your admin password is sent only to your router. Some routers do not support encrypted connections, so on those the sign-in travels unencrypted inside your home network.</li>
 <li><strong>Cloudflare:</strong> the speed test exchanges test data with Cloudflare's speed servers, and the ping tools contact Cloudflare's 1.1.1.1 address. Like any internet service, Cloudflare can see your public IP address. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+<li><strong>Google Firebase, only if you turn on notifications (Android):</strong> we send news and tips through Firebase Cloud Messaging. To deliver them, Google receives an ID for this installation of the app and basic details such as the app version and your IP address. We do not receive your router password, device list or location this way. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.</li>
 <li><strong>Addresses you enter:</strong> ping, traceroute and DNS lookup contact the address you type, or your DNS provider.</li>
 </ul>
 <h2>Permissions</h2>
 <ul>
 <li><strong>Location and nearby Wi-Fi devices (Android):</strong> Android requires these before an app can read Wi-Fi names or scan nearby networks. Wivimo uses them only for its Wi-Fi tools, while you are using the app. It does not work out, store or send your location.</li>
+<li><strong>Notifications (Android):</strong> asked for only when you choose to turn notifications on.</li>
 <li><strong>Local network (iPhone and iPad):</strong> used to reach your router and find devices on your network.</li>
 </ul>
 <p>You can refuse or remove a permission in your phone's settings. The tools that need it will stop working, and the rest of the app will still work.</p>
@@ -33,6 +35,7 @@ export default function EnPrivacy() {
 <p>The data stays on your phone until you delete it:</p>
 <ul>
 <li>In Wivimo, open <strong>Settings</strong>, tap <strong>Change router</strong> and confirm. This deletes the saved router sign-in, device history, device names, bedtimes and outage history from the phone.</li>
+<li>To stop notifications, turn them off in <strong>Settings</strong>. This unregisters your phone from Firebase Cloud Messaging.</li>
 <li>Uninstalling the app removes its remaining data. On iPhone, use <strong>Change router</strong> first, because iOS can keep saved passwords after an app is removed.</li>
 </ul>
 <p>Changes already made on your router, such as blocked devices, stay there until you change them on the router. Because we do not hold your data, there is nothing for us to delete on our side.</p>

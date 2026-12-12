@@ -10,6 +10,8 @@ npm run build   # writes the site to out/
 
 - Home and features text: `content/copy.ts`
 - Privacy, support and contact text: `content/pages/`
+- Colours: `app/themes.css`, copied from the app's `app_colors.dart`. Style names and the switcher: `lib/theme.ts`, `components/Appearance.tsx`
+- App screens: `public/shots/<language>/<screen>-<style>-<mode>.webp`, one for each style in light and dark
 - Google Play link: set `playUrl` in `lib/site.ts` once the app is live
 
 Google Play links to `/privacy.html`, so keep that address working.

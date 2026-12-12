@@ -5,14 +5,14 @@ import { copy } from '@/content/copy';
 import type { Lang } from '@/lib/site';
 
 // Positions are in the drawing's units, which run from 0 to 100 across and from
-// 10 to 100 down. The router sits at (50, 88) and the three rings are the arcs of
+// 22 to 97 down. The router sits at (50, 88) and the three rings are the arcs of
 // the Wivimo logo. "out" is past the last ring.
 const spots = [
   { ip: '192.168.1.10', on: [35, 74], out: [35, 74], icon: 'phone' },
-  { ip: '192.168.1.14', on: [65, 74], out: [90, 43], icon: 'laptop' },
-  { ip: '192.168.1.20', on: [14, 60], out: [13, 31], icon: 'tv' },
-  { ip: '192.168.1.22', on: [49, 56], out: [41, 20], icon: 'tablet' },
-  { ip: '192.168.1.57', on: [76, 51], out: [85, 20], icon: 'phone' },
+  { ip: '192.168.1.14', on: [65, 74], out: [93, 52], icon: 'laptop' },
+  { ip: '192.168.1.20', on: [14, 60], out: [14, 37], icon: 'tv' },
+  { ip: '192.168.1.22', on: [49, 56], out: [46, 31], icon: 'tablet' },
+  { ip: '192.168.1.57', on: [76, 51], out: [81, 31], icon: 'phone' },
 ] as const;
 const own = 0;
 
@@ -35,10 +35,10 @@ export function SignalDemo({ lang }: { lang: Lang }) {
     <div className="demo" role="group" aria-label={t.label}>
       {/* A map, not text: it keeps the same layout in both languages. */}
       <div className="stage" dir="ltr">
-        <svg viewBox="0 10 100 90" aria-hidden="true">
-          <path className="ring r3" d="M9.5 67.5A45 45 0 0 1 90.5 67.5" />
-          <path className="ring r2" d="M21 73A32 32 0 0 1 79 73" />
-          <path className="ring r1" d="M33 78.500A19.500 19.500 0 0 1 67 78.500" />
+        <svg viewBox="0 22 100 75" aria-hidden="true">
+          <path className="ring r3" d="M14.5 60.300A45 45 0 0 1 85.5 60.300" />
+          <path className="ring r2" d="M24.100 69.200A32 32 0 0 1 75.900 69.200" />
+          <path className="ring r1" d="M36.200 74.200A19.500 19.500 0 0 1 63.800 74.200" />
           <circle className="router" cx="50" cy="88" r="4.500" />
         </svg>
         {spots.map((s, i) => {
@@ -49,7 +49,7 @@ export function SignalDemo({ lang }: { lang: Lang }) {
               key={s.ip}
               type="button"
               className={`dev${off ? ' off' : ''}${i === 4 && !off ? ' new' : ''}`}
-              style={{ left: `${x}%`, top: `${(y - 10) / 0.9}%` }}
+              style={{ left: `${x}%`, top: `${(y - 22) / 0.75}%` }}
               aria-pressed={i === picked}
               onClick={() => setPicked(i)}
             >

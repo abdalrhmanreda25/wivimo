@@ -1,7 +1,7 @@
 import type { Lang } from '@/lib/site';
 
-export type Shot = 'devices' | 'wifi' | 'profile' | 'speed' | 'report' | 'devices-dark';
-type Block = { shot: Shot; alt: string; title: string; body: string; points: string[]; note?: string; /** The picture is the lower half of the phone. */ low?: boolean };
+export type Shot = 'devices' | 'wifi' | 'profile' | 'speed' | 'report';
+type Block = { shot: Shot; alt: string; title: string; body: string; points: string[]; note?: string };
 
 const en = {
   nav: { features: 'Features', support: 'Support', contact: 'Contact', privacy: 'Privacy' },
@@ -54,8 +54,7 @@ const en = {
     },
     {
       shot: 'profile',
-      low: true,
-      alt: 'Wivimo profile of a child’s iPad with internet time controls',
+      alt: 'Wivimo profile of a child’s iPad with a bedtime set and some apps blocked',
       title: 'Give the kids’ iPad a bedtime',
       body: 'Choose the hours when a device has no internet, or pause it now and resume it later.',
       points: ['Daily bedtime for each device', 'Pause and resume the internet', 'Block chosen apps and sites on your Wi-Fi'],
@@ -78,9 +77,9 @@ const en = {
     },
   ] as Block[],
   night: {
-    alt: 'Wivimo device list in dark mode',
+    alt: 'Wivimo device list in the style you picked',
     title: 'Make it yours',
-    body: 'Choose from four colour styles, each with its own app icon, in light or dark mode. Wivimo speaks English, Arabic and French.',
+    body: 'The app has four colour styles, each with its own icon, in light or dark mode. Pick one to see it here. Wivimo speaks English, Arabic and French.',
   },
   privacy: {
     title: 'What you see stays with you',
@@ -156,8 +155,7 @@ const ar: typeof en = {
     },
     {
       shot: 'profile',
-      low: true,
-      alt: 'صفحة آيباد الأطفال في Wivimo مع التحكم في وقت الإنترنت',
+      alt: 'صفحة آيباد الأطفال في Wivimo وبها وقت نوم محدد وبعض التطبيقات المحظورة',
       title: 'وقت نوم لآيباد الأطفال',
       body: 'حدد الساعات التي ينقطع فيها الإنترنت عن الجهاز، أو أوقفه الآن وأعده لاحقًا.',
       points: ['وقت نوم يومي لكل جهاز', 'إيقاف الإنترنت مؤقتًا وإعادته', 'حظر تطبيقات ومواقع تختارها على شبكتك'],
@@ -180,9 +178,9 @@ const ar: typeof en = {
     },
   ],
   night: {
-    alt: 'قائمة الأجهزة في Wivimo بالوضع الداكن',
+    alt: 'قائمة الأجهزة في Wivimo بالنمط الذي اخترته',
     title: 'اختر الشكل الذي يناسبك',
-    body: 'أربعة أنماط ألوان، لكل منها أيقونة خاصة، بوضع فاتح أو داكن. ويتوفر Wivimo بالعربية والإنجليزية والفرنسية.',
+    body: 'في التطبيق أربعة أنماط ألوان، لكل منها أيقونة خاصة، بوضع فاتح أو داكن. اختر نمطًا لتراه هنا. ويتوفر Wivimo بالعربية والإنجليزية والفرنسية.',
   },
   privacy: {
     title: 'ما تراه يبقى لديك',
