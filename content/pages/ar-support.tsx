@@ -1,24 +1,10 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الدعم | Wivimo</title>
-<meta name="description" content="خطوات الإعداد وإجابات الأسئلة الشائعة عن تطبيق Wivimo.">
-<link rel="canonical" href="https://abdalrhmanreda.github.io/wivimo-site/ar/support.html">
-<link rel="alternate" hreflang="en" href="https://abdalrhmanreda.github.io/wivimo-site/support.html">
-<link rel="alternate" hreflang="ar" href="https://abdalrhmanreda.github.io/wivimo-site/ar/support.html">
-<link rel="icon" href="../assets/icon-512.png">
-<link rel="stylesheet" href="../assets/style.css">
-</head>
-<body>
-<header>
-<a class="brand" href="index.html"><img src="../assets/icon-512.png" alt="" width="40" height="40">Wivimo</a>
-<nav><a href="support.html" aria-current=page>الدعم</a><a href="contact.html">تواصل معنا</a><a href="privacy.html">الخصوصية</a><a href="../support.html" lang="en" hreflang="en">English</a></nav>
-</header>
-<main>
+import Link from 'next/link';
+
+export default function ArSupport() {
+  return (
+    <>
 <h1>الدعم</h1>
-<p class="soft">خطوات الإعداد وحلول المشكلات الشائعة.</p>
+<p className="soft">خطوات الإعداد وحلول المشكلات الشائعة.</p>
 <h2>ابدأ الاستخدام</h2>
 <ol><li>وصّل هاتفك بشبكة الواي فاي في منزلك.</li><li>افتح Wivimo ودعه يبحث عن الراوتر، أو اختر نوع الراوتر بنفسك.</li><li>أدخل كلمة مرور المسؤول الخاصة بصفحة إعدادات الراوتر. غالبًا ما تجدها على ملصق أسفل الراوتر، وقد تختلف عن كلمة مرور الواي فاي.</li></ol>
 <h2>أجهزة الراوتر المدعومة</h2>
@@ -28,12 +14,11 @@
 <details><summary>الراوتر يرفض كلمة المرور</summary><p>استخدم كلمة مرور المسؤول الخاصة بصفحة إعدادات الراوتر، وليس كلمة مرور الواي فاي. قد يُقفل الراوتر لفترة قصيرة بعد عدة محاولات خاطئة، فانتظر قبل المحاولة مجددًا. وإذا كان شخص آخر مسجلًا الدخول إلى الراوتر، فاطلب منه تسجيل الخروج.</p></details>
 <details><summary>لا أستطيع حظر الأجهزة أو تغيير إعدادات الواي فاي</summary><p>تحتاج هذه الميزات إلى راوتر مدعوم. مع الأجهزة الأخرى، استخدم صفحة إعدادات الراوتر نفسه.</p></details>
 <details><summary>لا يتعرف التطبيق على هاتف وافقت عليه أو حظرته</summary><p>تستخدم هواتف كثيرة عنوان واي فاي خاصًا قد يتغير. افتح إعدادات شبكتك على ذلك الهاتف وأوقف العنوان الخاص أو العشوائي، ثم وافق على الهاتف أو احظره من جديد.</p></details>
-<details><summary>لماذا يطلب Android إذن الموقع؟</summary><p>يشترط Android هذا الإذن لقراءة أسماء شبكات الواي فاي أو فحص الشبكات القريبة. لا يخزن Wivimo موقعك ولا يرسله. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p></details>
+<details><summary>لماذا يطلب Android إذن الموقع؟</summary><p>يشترط Android هذا الإذن لقراءة أسماء شبكات الواي فاي أو فحص الشبكات القريبة. لا يخزن Wivimo موقعك ولا يرسله. التفاصيل في <Link href="/ar/privacy">سياسة الخصوصية</Link>.</p></details>
 <details><summary>انقطع اتصال هاتفي بعد إجراء تغيير</summary><p>يؤدي تغيير اسم الشبكة أو كلمة المرور إلى فصل جميع الأجهزة. اتصل بالشبكة مجددًا بالبيانات الجديدة. وتستغرق إعادة تشغيل الراوتر نحو دقيقتين.</p></details>
 <details><summary>كيف أحذف بياناتي المحفوظة؟</summary><p>افتح <strong>الإعدادات</strong>، ثم اضغط على <strong>تغيير الراوتر</strong> وأكّد.</p></details>
 <h2>ما زلت تحتاج إلى مساعدة؟</h2>
-<p><a class="btn" href="contact.html">تواصل معنا</a></p>
-</main>
-<footer>تطبيق Wivimo مستقل وغير تابع لأي شركة مصنّعة لأجهزة الراوتر.</footer>
-</body>
-</html>
+<p><Link className="btn" href="/ar/contact">تواصل معنا</Link></p>
+    </>
+  );
+}

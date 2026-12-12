@@ -1,25 +1,11 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy | Wivimo</title>
-<meta name="description" content="How the Wivimo app handles your information.">
-<link rel="canonical" href="https://abdalrhmanreda.github.io/wivimo-site/privacy.html">
-<link rel="alternate" hreflang="en" href="https://abdalrhmanreda.github.io/wivimo-site/privacy.html">
-<link rel="alternate" hreflang="ar" href="https://abdalrhmanreda.github.io/wivimo-site/ar/privacy.html">
-<link rel="icon" href="assets/icon-512.png">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header>
-<a class="brand" href="index.html"><img src="assets/icon-512.png" alt="" width="40" height="40">Wivimo</a>
-<nav><a href="support.html">Support</a><a href="contact.html">Contact</a><a href="privacy.html" aria-current=page>Privacy</a><a href="ar/privacy.html" lang="ar" hreflang="ar">العربية</a></nav>
-</header>
-<main>
+import Link from 'next/link';
+
+export default function EnPrivacy() {
+  return (
+    <>
 <h1>Privacy policy</h1>
-<p class="soft">For the Wivimo app (Wivimo - Wi-Fi Guard). Effective 12 December 2026.</p>
-<div class="card"><p><strong>In short:</strong> Wivimo has no accounts, ads or analytics. The developer does not receive your router password, your device list or your location. The app keeps its data on your phone and connects directly to your router.</p></div>
+<p className="soft">For the Wivimo app (Wivimo - Wi-Fi Guard). Effective 12 December 2026.</p>
+<div className="card"><p><strong>In short:</strong> Wivimo has no accounts, ads or analytics. The developer does not receive your router password, your device list or your location. The app keeps its data on your phone and connects directly to your router.</p></div>
 <h2>What the app keeps on your phone</h2>
 <ul>
 <li><strong>Router sign-in:</strong> the router type, address, admin username and security certificate fingerprint. The admin password is stored encrypted, using your phone's secure storage.</li>
@@ -59,8 +45,7 @@
 <h2>Changes</h2>
 <p>If this policy changes, we will update this page and the date at the top.</p>
 <h2>Questions</h2>
-<p>Email <a href="mailto:abdalrhamanreda4@gmail.com?subject=Wivimo%20privacy">abdalrhamanreda4@gmail.com</a> or see the <a href="contact.html">contact page</a>.</p>
-</main>
-<footer>Wivimo is an independent app and is not affiliated with any router manufacturer.</footer>
-</body>
-</html>
+<p>Email <a href="mailto:abdalrhamanreda4@gmail.com?subject=Wivimo%20privacy">abdalrhamanreda4@gmail.com</a> or see the <Link href="/contact">contact page</Link>.</p>
+    </>
+  );
+}

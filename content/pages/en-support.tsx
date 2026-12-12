@@ -1,24 +1,10 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support | Wivimo</title>
-<meta name="description" content="Setup help and answers for the Wivimo app.">
-<link rel="canonical" href="https://abdalrhmanreda.github.io/wivimo-site/support.html">
-<link rel="alternate" hreflang="en" href="https://abdalrhmanreda.github.io/wivimo-site/support.html">
-<link rel="alternate" hreflang="ar" href="https://abdalrhmanreda.github.io/wivimo-site/ar/support.html">
-<link rel="icon" href="assets/icon-512.png">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header>
-<a class="brand" href="index.html"><img src="assets/icon-512.png" alt="" width="40" height="40">Wivimo</a>
-<nav><a href="support.html" aria-current=page>Support</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="ar/support.html" lang="ar" hreflang="ar">العربية</a></nav>
-</header>
-<main>
+import Link from 'next/link';
+
+export default function EnSupport() {
+  return (
+    <>
 <h1>Support</h1>
-<p class="soft">Setup help and answers to common problems.</p>
+<p className="soft">Setup help and answers to common problems.</p>
 <h2>Get started</h2>
 <ol><li>Connect your phone to your home Wi-Fi.</li><li>Open Wivimo and let it look for your router, or choose the router type yourself.</li><li>Enter the admin password for the router's settings page. It is often on a sticker under the router and may differ from your Wi-Fi password.</li></ol>
 <h2>Supported routers</h2>
@@ -28,12 +14,11 @@
 <details><summary>The router password is refused</summary><p>Use the admin password for the router's settings page, not the Wi-Fi password. Too many wrong attempts can lock the router for a short time, so wait before trying again. If somebody else is signed in to the router, ask them to sign out.</p></details>
 <details><summary>I can't block devices or change Wi-Fi settings</summary><p>These controls need a supported router. On other routers, use the router's own settings page.</p></details>
 <details><summary>An approved or blocked phone isn't recognised</summary><p>Many phones use a private Wi-Fi address that can change. On that phone, open the settings for your Wi-Fi network and turn off the private or random address. Then approve or block it again.</p></details>
-<details><summary>Why does Android ask for location?</summary><p>Android requires it before an app can read Wi-Fi names or scan nearby networks. Wivimo does not store or send your location. The <a href="privacy.html">privacy policy</a> has the details.</p></details>
+<details><summary>Why does Android ask for location?</summary><p>Android requires it before an app can read Wi-Fi names or scan nearby networks. Wivimo does not store or send your location. The <Link href="/privacy">privacy policy</Link> has the details.</p></details>
 <details><summary>My phone was disconnected after a change</summary><p>Changing the Wi-Fi name or password disconnects every device. Join the network again with the new details. A router restart takes about 2 minutes.</p></details>
 <details><summary>How do I delete my saved data?</summary><p>Open <strong>Settings</strong>, tap <strong>Change router</strong> and confirm.</p></details>
 <h2>Still need help?</h2>
-<p><a class="btn" href="contact.html">Contact us</a></p>
-</main>
-<footer>Wivimo is an independent app and is not affiliated with any router manufacturer.</footer>
-</body>
-</html>
+<p><Link className="btn" href="/contact">Contact us</Link></p>
+    </>
+  );
+}

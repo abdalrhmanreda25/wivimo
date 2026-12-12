@@ -1,7 +1,17 @@
 # Wivimo website
 
-Privacy policy, support and contact pages for the Wivimo app, in English and Arabic.
+The website for the Wivimo app, in English and Arabic: home, features, support, contact and privacy policy. Built with Next.js and exported as static files for GitHub Pages. It uses no cookies, analytics or third-party scripts.
 
-Plain HTML with no build step, cookies or tracking. English pages are in the root folder and Arabic pages are in `ar/`.
+```bash
+npm install
+npm run dev     # http://localhost:3000/wivimo-site
+npm run build   # writes the site to out/
+```
+
+- Home and features text: `content/copy.ts`
+- Privacy, support and contact text: `content/pages/`
+- Google Play link: set `playUrl` in `lib/site.ts` once the app is live
+
+Google Play links to `/privacy.html`, so keep that address working.
 
 For help with the app, open an issue. Issues are public, so never post passwords.

@@ -1,25 +1,11 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سياسة الخصوصية | Wivimo</title>
-<meta name="description" content="كيف يتعامل تطبيق Wivimo مع معلوماتك.">
-<link rel="canonical" href="https://abdalrhmanreda.github.io/wivimo-site/ar/privacy.html">
-<link rel="alternate" hreflang="en" href="https://abdalrhmanreda.github.io/wivimo-site/privacy.html">
-<link rel="alternate" hreflang="ar" href="https://abdalrhmanreda.github.io/wivimo-site/ar/privacy.html">
-<link rel="icon" href="../assets/icon-512.png">
-<link rel="stylesheet" href="../assets/style.css">
-</head>
-<body>
-<header>
-<a class="brand" href="index.html"><img src="../assets/icon-512.png" alt="" width="40" height="40">Wivimo</a>
-<nav><a href="support.html">الدعم</a><a href="contact.html">تواصل معنا</a><a href="privacy.html" aria-current=page>الخصوصية</a><a href="../privacy.html" lang="en" hreflang="en">English</a></nav>
-</header>
-<main>
+import Link from 'next/link';
+
+export default function ArPrivacy() {
+  return (
+    <>
 <h1>سياسة الخصوصية</h1>
-<p class="soft">لتطبيق Wivimo (Wivimo - حارس الواي فاي). سارية من 12 ديسمبر 2026.</p>
-<div class="card"><p><strong>باختصار:</strong> لا يحتوي Wivimo على حسابات أو إعلانات أو أدوات تحليل. لا تصل إلى المطوّر كلمة مرور الراوتر ولا قائمة أجهزتك ولا موقعك. يحفظ التطبيق بياناته على هاتفك ويتصل بالراوتر مباشرة.</p></div>
+<p className="soft">لتطبيق Wivimo (Wivimo - حارس الواي فاي). سارية من 12 ديسمبر 2026.</p>
+<div className="card"><p><strong>باختصار:</strong> لا يحتوي Wivimo على حسابات أو إعلانات أو أدوات تحليل. لا تصل إلى المطوّر كلمة مرور الراوتر ولا قائمة أجهزتك ولا موقعك. يحفظ التطبيق بياناته على هاتفك ويتصل بالراوتر مباشرة.</p></div>
 <h2>ما يحفظه التطبيق على هاتفك</h2>
 <ul>
 <li><strong>بيانات الدخول إلى الراوتر:</strong> نوع الراوتر وعنوانه واسم مستخدم المسؤول وبصمة شهادة الأمان. تُحفظ كلمة مرور المسؤول مشفرة في التخزين الآمن بهاتفك.</li>
@@ -59,8 +45,7 @@
 <h2>التغييرات</h2>
 <p>إذا تغيرت هذه السياسة، فسنحدّث هذه الصفحة والتاريخ الموجود في أعلاها.</p>
 <h2>الأسئلة</h2>
-<p>راسلنا على <a href="mailto:abdalrhamanreda4@gmail.com?subject=Wivimo%20privacy"><bdi>abdalrhamanreda4@gmail.com</bdi></a> أو راجع <a href="contact.html">صفحة التواصل</a>.</p>
-</main>
-<footer>تطبيق Wivimo مستقل وغير تابع لأي شركة مصنّعة لأجهزة الراوتر.</footer>
-</body>
-</html>
+<p>راسلنا على <a href="mailto:abdalrhamanreda4@gmail.com?subject=Wivimo%20privacy"><bdi>abdalrhamanreda4@gmail.com</bdi></a> أو راجع <Link href="/ar/contact">صفحة التواصل</Link>.</p>
+    </>
+  );
+}
