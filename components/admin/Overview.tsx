@@ -12,7 +12,7 @@ export function Overview() {
   const { ready, latest = [], total = 0, unread = 0, lastPush } = status;
   const steps = [
     { done: ready.serviceKey, title: 'وصّل الداشبورد بـ Firebase', how: 'ضيف FIREBASE_SERVICE_ACCOUNT في إعدادات Vercel. من غيره مفيش رسائل ولا إشعارات.' },
-    { done: ready.mail, title: 'ابعت الردود من هنا', how: 'ضيف GMAIL_USER و GMAIL_APP_PASSWORD. من غيرهم الرد هيفتح في برنامج الإيميل عندك.' },
+    { done: ready.mail, title: 'الرد بالإيميل (اختياري)', how: 'ردك على رسائل الأبلكيشن بيظهر جواه من غير إيميل. عشان ترد على رسائل الموقع من هنا، ضيف GMAIL_USER و GMAIL_APP_PASSWORD.' },
   ].filter((s) => !s.done);
 
   return (

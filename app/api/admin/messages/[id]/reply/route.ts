@@ -6,19 +6,22 @@ import { messageRef, toMessage, type Reply } from '@/lib/server/messages';
 
 const replyTitle: Record<string, string> = { en: 'Wivimo replied to you', ar: 'وصلك رد من Wivimo', fr: 'Wivimo vous a répondu' };
 
-/** `via` is how the reply travels; "manual" only records one that was sent by hand. */
+/**
+ * Every saved reply shows in the app, through /api/replies. `via` is how it
+ * travels besides: "app" adds nothing, "manual" records one sent by hand.
+ */
 export const POST = adminRoute<{ params: Promise<{ id: string }> }>(async (request, admin, { params }) => {
   const body = await readBody(request);
   const text = cleanText(body.text, 5000);
-  const via = body.via as Reply['via'];
-  if (!text || !['email', 'push', 'manual'].includes(via)) throw new Refused(400, 'bad_request');
+  let via = body.via as Reply['via'];
+  if (!text || !['app', 'email', 'push', 'manual'].includes(via)) throw new Refused(400, 'bad_request');
 
   const ref = messageRef((await params).id);
   const doc = await ref.get();
   if (!doc.exists) throw new Refused(404, 'not_found');
   const message = toMessage(doc);
 
-  // Send first: a reply is recorded only once it has left.
+  // Send first: an email reply is recorded only once it has left.
   if (via === 'email') {
     if (!message.email) throw new Refused(400, 'no_email');
     if (!canMail()) throw new Refused(503, 'no_mail');
@@ -36,8 +39,9 @@ export const POST = adminRoute<{ params: Promise<{ id: string }> }>(async (reque
         data: { page: 'contact' },
       })
       .catch((e) => {
+        // The reply still shows in the app; only the alert is missing.
         console.error('[push]', e);
-        throw new Refused(502, 'push_failed');
+        via = 'app';
       });
   }
   await ref.update({

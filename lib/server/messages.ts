@@ -3,7 +3,7 @@ import { Refused, serviceApp } from './admin';
 
 export const statuses = ['new', 'read', 'replied', 'closed'] as const;
 export type Status = (typeof statuses)[number];
-export type Reply = { text: string; at: number; by: string; via: 'email' | 'push' | 'manual' };
+export type Reply = { text: string; at: number; by: string; via: 'app' | 'email' | 'push' | 'manual' };
 export type Message = {
   id: string;
   message: string;
@@ -21,8 +21,10 @@ export type Message = {
 
 export const messages = () => getFirestore(serviceApp()).collection('contact_messages');
 
+export const messageId = /^[A-Za-z0-9]{20}$/;
+
 export function messageRef(id: string) {
-  if (!/^[A-Za-z0-9]{20}$/.test(id)) throw new Refused(404, 'not_found');
+  if (!messageId.test(id)) throw new Refused(404, 'not_found');
   return messages().doc(id);
 }
 

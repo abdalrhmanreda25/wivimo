@@ -8,7 +8,7 @@ import { Confirm, Field, Head, Icon, langNames, Problem, when, type Question } f
 
 const statusNames: Record<MessageStatus, string> = { new: 'جديدة', read: 'اتقرت', replied: 'اترد عليها', closed: 'مقفولة' };
 const filters = ['all', 'new', 'read', 'replied', 'closed'] as const;
-const viaNames = { email: 'بالإيميل', push: 'بإشعار', manual: 'من برنامج الإيميل' };
+const viaNames = { app: 'في الأبلكيشن', email: 'بالإيميل', push: 'بإشعار', manual: 'من برنامج الإيميل' };
 const source = (m: Message) => (m.platform === 'web' ? 'الموقع' : m.platform === 'iOS' ? 'iPhone' : 'Android');
 
 export function Inbox() {
@@ -140,7 +140,7 @@ function Composer({ message, canMail, onSent }: { message: Message; canMail: boo
   const [problem, setProblem] = useState('');
   const [opened, setOpened] = useState(false);
 
-  async function send(via: 'email' | 'push' | 'manual') {
+  async function send(via: 'app' | 'email' | 'push' | 'manual') {
     setBusy(true);
     setProblem('');
     try {
@@ -154,8 +154,10 @@ function Composer({ message, canMail, onSent }: { message: Message; canMail: boo
     }
   }
 
-  if (!message.email && !message.canPush) {
-    return <p className="notice">صاحب الرسالة ما سابش إيميل، فمفيش طريقة نوصل له دلوقتي.</p>;
+  // The website has no place to show a reply; the app does.
+  const inApp = message.platform !== 'web';
+  if (!inApp && !message.email) {
+    return <p className="notice">الرسالة دي من الموقع ومن غير إيميل، فمفيش طريقة نوصل لصاحبها.</p>;
   }
   const empty = !text.trim();
   const mailto = `mailto:${encodeURIComponent(message.email)}?subject=Wivimo&body=${encodeURIComponent(text.trim())}`;
@@ -164,11 +166,12 @@ function Composer({ message, canMail, onSent }: { message: Message; canMail: boo
       <Field label={`ردك (لغة صاحب الرسالة: ${langNames[message.language] ?? message.language})`} rows={4} max={5000} value={text} onChange={setText} />
       <Problem>{problem}</Problem>
       <p className="row">
-        {message.email && canMail && <button type="button" className="btn" disabled={busy || empty} onClick={() => send('email')}>{busy ? 'بيتبعت…' : 'ابعت بالإيميل'}</button>}
-        {message.email && !canMail && !opened && <a className="btn" aria-disabled={empty} href={empty ? undefined : mailto} onClick={() => !empty && setOpened(true)}>افتح الرد في الإيميل</a>}
+        {inApp && <button type="button" className="btn" disabled={busy || empty} onClick={() => send(message.canPush ? 'push' : 'app')}>{busy ? 'بيتبعت…' : 'ابعت الرد'}</button>}
+        {message.email && canMail && <button type="button" className={inApp ? 'btn quiet' : 'btn'} disabled={busy || empty} onClick={() => send('email')}>{inApp ? 'ابعت بالإيميل كمان' : busy ? 'بيتبعت…' : 'ابعت بالإيميل'}</button>}
+        {message.email && !canMail && !opened && <a className={inApp ? 'btn quiet' : 'btn'} aria-disabled={empty} href={empty ? undefined : mailto} onClick={() => !empty && setOpened(true)}>افتح الرد في الإيميل</a>}
         {message.email && !canMail && opened && <button type="button" className="btn" disabled={busy || empty} onClick={() => send('manual')}>بعته، سجّل الرد</button>}
-        {message.canPush && <button type="button" className={message.email ? 'btn quiet' : 'btn'} disabled={busy || empty} onClick={() => send('push')}>ابعت كإشعار</button>}
       </p>
+      {inApp && <p className="help">الرد هيظهر لصاحب الرسالة جوه الأبلكيشن{message.canPush && '، وهيوصله إشعار'}.</p>}
     </div>
   );
 }
