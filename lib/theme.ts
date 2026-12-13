@@ -25,10 +25,10 @@ export const themeCopy: Record<Lang, { label: string; styles: Record<Style, stri
 };
 
 /**
- * Runs in <head>, before anything is drawn, so a saved style never flashes.
+ * Light is the default, as in the app. Runs in <head>, before anything is drawn, so a saved style never flashes.
  * data-style and data-mode pick the colours; data-pref keeps "system" apart
  * from the light or dark it currently means.
  */
-export const themeScript = `(function(){var d=document.documentElement.dataset,s,p;try{s=localStorage.getItem('style');p=localStorage.getItem('mode')}catch(e){}
-d.style=${JSON.stringify(styles)}.indexOf(s)<0?'mono':s;d.pref=p==='light'||p==='dark'?p:'system';
+export const themeScript = `(function(){var d=document.documentElement.dataset,s,p;try{s=localStorage.getItem('style');p=localStorage.getItem('theme')}catch(e){}
+d.style=${JSON.stringify(styles)}.indexOf(s)<0?'mono':s;d.pref=p==='dark'||p==='system'?p:'light';
 d.mode=d.pref==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):d.pref})()`;

@@ -38,13 +38,13 @@ export default function EnPrivacy() {
 <li>To stop notifications, turn them off in <strong>Settings</strong>. This unregisters your phone from Firebase Cloud Messaging.</li>
 <li>Uninstalling the app removes its remaining data. On iPhone, use <strong>Change router</strong> first, because iOS can keep saved passwords after an app is removed.</li>
 </ul>
-<p>Changes already made on your router, such as blocked devices, stay there until you change them on the router. Because we do not hold your data, there is nothing for us to delete on our side.</p>
+<p>Changes already made on your router, such as blocked devices, stay there until you change them on the router. The only thing we hold is what you send us, described under “If you contact us”.</p>
 <h2>Children</h2>
 <p>Wivimo is meant for the adult who manages the home network. It is not directed at children, and we do not knowingly collect information from them.</p>
 <h2>If you contact us</h2>
-<p>If you write to us, we receive what you send and use it only to reply and fix problems. Messages posted on GitHub are public. Never send passwords.</p>
+<p>If you write to us, we receive what you send and use it only to reply and fix problems. Messages sent from the app or from the form on this website are stored in Google Cloud Firestore, together with your language and, from the app, its version, your phone type and your router model. Your email is optional. To have a message deleted, email us. Messages posted on GitHub are public. Never send passwords.</p>
 <h2>This website</h2>
-<p>These pages do not use cookies or analytics. They are hosted on Vercel, and Vercel may log visitors' IP addresses for security. See <a href="https://vercel.com/legal/privacy-notice">Vercel's privacy notice</a>.</p>
+<p>These pages do not use cookies or analytics. If you pick a colour style, your browser remembers it on your device. They are hosted on Vercel, and Vercel may log visitors' IP addresses for security. See <a href="https://vercel.com/legal/privacy-notice">Vercel's privacy notice</a>.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we will update this page and the date at the top.</p>
 <h2>Questions</h2>

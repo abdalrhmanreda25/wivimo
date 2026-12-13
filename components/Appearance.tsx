@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import type { Lang } from '@/lib/site';
 import { modes, styles, themeCopy, themeScript } from '@/lib/theme';
 import { setTheme, useTheme } from './useTheme';
@@ -13,6 +13,16 @@ export function Dock({ lang }: { lang: Lang }) {
   useLayoutEffect(() => {
     if (!document.documentElement.dataset.pref) new Function(themeScript)();
   }, []);
+  // Phone browsers colour their own bar to match the page.
+  useEffect(() => {
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = getComputedStyle(document.documentElement).getPropertyValue('--header').trim();
+  }, [style, mode]);
 
   return (
     <div className="dock" role="group" aria-label={t.label}>
@@ -32,11 +42,8 @@ export function Dock({ lang }: { lang: Lang }) {
   );
 }
 
-/**
- * The app's own Appearance setting: a style with its home-screen icon, and a mode.
- * `base` is passed in because only the server knows it.
- */
-export function Picker({ lang, base }: { lang: Lang; base: string }) {
+/** The app's own Appearance setting: a style with its home-screen icon, and a mode. */
+export function Picker({ lang }: { lang: Lang }) {
   const t = themeCopy[lang];
   const { style, pref } = useTheme();
   return (
@@ -44,7 +51,7 @@ export function Picker({ lang, base }: { lang: Lang; base: string }) {
       <div className="icons" role="group" aria-label={t.label}>
         {styles.map((s) => (
           <button key={s} type="button" aria-pressed={s === style} onClick={(e) => setTheme({ style: s }, e.currentTarget)}>
-            <img src={`${base}/assets/icons/${s}.webp`} alt="" width={256} height={256} loading="lazy" />
+            <img src={`/assets/icons/${s}.webp`} alt="" width={256} height={256} loading="lazy" />
             <span>{t.styles[s]}</span>
           </button>
         ))}

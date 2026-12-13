@@ -1,12 +1,24 @@
 import type { NextConfig } from 'next';
-import { base } from './lib/site';
 
-// Static files for Vercel and GitHub Pages. Leave trailingSlash off: Google Play links to
-// /privacy.html, and turning it on would move that page.
+// Leave trailingSlash off: Google Play links to /privacy.html, which leads to /privacy.
 const config: NextConfig = {
-  output: 'export',
-  basePath: base,
   images: { unoptimized: true },
+  // Each language has its own root layout, so the 404 page needs its own file.
+  experimental: { globalNotFound: true },
+  redirects: async () => [
+    { source: '/:page(features|privacy|support|contact).html', destination: '/:page', permanent: true },
+    { source: '/ar/:page(features|privacy|support|contact).html', destination: '/ar/:page', permanent: true },
+  ],
+  headers: async () => [
+    {
+      source: '/admin/:path*',
+      headers: [
+        { key: 'x-robots-tag', value: 'noindex, nofollow' },
+        { key: 'x-frame-options', value: 'DENY' },
+        { key: 'referrer-policy', value: 'strict-origin-when-cross-origin' },
+      ],
+    },
+  ],
 };
 
 export default config;

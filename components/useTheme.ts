@@ -23,12 +23,12 @@ function subscribe(changed: () => void) {
 }
 
 const read = () => {
-  const { style = 'mono', mode = 'light', pref = 'system' } = root().dataset;
+  const { style = 'mono', mode = 'light', pref = 'light' } = root().dataset;
   return `${style} ${mode} ${pref}`;
 };
 
 export function useTheme() {
-  const [style, mode, pref] = useSyncExternalStore(subscribe, read, () => 'mono light system').split(' ');
+  const [style, mode, pref] = useSyncExternalStore(subscribe, read, () => 'mono light light').split(' ');
   return { style: style as Style, mode: mode as 'light' | 'dark', pref: pref as Mode };
 }
 
@@ -56,7 +56,7 @@ export async function setTheme(next: { style?: Style; pref?: Mode }, from: Eleme
   const mode = resolve(pref);
   try {
     localStorage.setItem('style', style);
-    localStorage.setItem('mode', pref);
+    localStorage.setItem('theme', pref);
   } catch {
     // Private browsing: the choice lasts until the page is closed.
   }

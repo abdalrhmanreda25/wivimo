@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { copy } from '@/content/copy';
-import { base, href, type Lang, type Page } from '@/lib/site';
+import { href, type Lang, type Page } from '@/lib/site';
 import { Dock } from './Appearance';
 
 const links = ['features', 'support', 'contact', 'privacy'] as const;
 
 /** `lead` sits on the coloured header, `children` on the sheet below it, as in the app. */
-export function Shell({ lang, page, lead, children }: { lang: Lang; page: Page; lead?: ReactNode; children: ReactNode }) {
+export function Shell({ lang, page, lead, children }: { lang: Lang; page: Page; lead?: ReactNode; children?: ReactNode }) {
   const t = copy[lang];
   const other: Lang = lang === 'en' ? 'ar' : 'en';
   const nav = links.map((l) => (
@@ -29,15 +29,18 @@ export function Shell({ lang, page, lead, children }: { lang: Lang; page: Page; 
         <nav>
           {nav}
           {/* A full load, because each language has its own page direction. */}
-          <a className="lang" href={`${base}${href(other, page)}`} lang={other} hrefLang={other}>{t.otherLang}</a>
+          <a className="lang" href={href(other, page)} lang={other} hrefLang={other}>{t.otherLang}</a>
         </nav>
       </header>
       <main id="main">
         {lead}
-        <div className="sheet">{children}</div>
+        {children && <div className="sheet">{children}</div>}
       </main>
       <footer>
-        <div className="wrap"><p>{t.disclaimer}</p></div>
+        <div className="wrap">
+          <nav aria-label="Wivimo">{nav}</nav>
+          <p>{t.disclaimer}</p>
+        </div>
       </footer>
       <Dock lang={lang} />
     </>

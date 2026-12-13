@@ -4,3 +4,9 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Keys and passwords: never commit these
+.env*
+.vercel
+firebase-debug.log
+firestore-debug.log

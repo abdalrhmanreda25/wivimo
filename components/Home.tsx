@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { copy } from '@/content/copy';
-import { base, href, playUrl, type Lang } from '@/lib/site';
+import { href, playUrl, type Lang } from '@/lib/site';
 import { Picker } from './Appearance';
 import { Blocks } from './Blocks';
 import { Phone } from './Phone';
@@ -33,7 +33,7 @@ export function Home({ lang }: { lang: Lang }) {
         <div>
           <h2>{t.night.title}</h2>
           <p>{t.night.body}</p>
-          <Picker lang={lang} base={base} />
+          <Picker lang={lang} />
         </div>
         <Phone lang={lang} shot="devices" alt={t.night.alt} full />
       </section>

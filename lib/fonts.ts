@@ -14,4 +14,6 @@ export const tajawal = localFont({
     { path: '../fonts/Tajawal-ExtraBold.ttf', weight: '800' },
   ],
   variable: '--font-tajawal',
+  // The file places Arabic letters high on the line, which shows in buttons.
+  declarations: [{ prop: 'ascent-override', value: '73%' }, { prop: 'descent-override', value: '27%' }, { prop: 'line-gap-override', value: '20%' }],
 });
