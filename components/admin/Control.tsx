@@ -1,16 +1,27 @@
 'use client';
 
 import { useState } from 'react';
-import { compareVersions, controlErrors, controlKeys, features, type AppLang, type Values } from '@/lib/appControl';
+import { compareVersions, controlErrors, controlKeys, routerFeatures, toolFeatures, type AppLang, type features, type Values } from '@/lib/appControl';
 import { Confirm, Field, Head, Problem, TextInLanguages, Toggle, when, type Question } from './ui';
 import { useConfig } from './useConfig';
 
 const featureNames: Record<(typeof features)[number], [string, string]> = {
   speed_test: ['اختبار السرعة', 'قياس التحميل والرفع'],
-  network_tools: ['أدوات الشبكة', 'Ping و Traceroute و DNS وفحص المنافذ'],
   daily_report: ['التقرير اليومي', 'الانقطاعات والأجهزة الجديدة'],
-  router_controls: ['التحكم في الراوتر', 'الحظر وتغيير الواي فاي. اقفله لو تحديث راوتر عمل مشكلة'],
+  signal_monitor: ['مراقب الإشارة', 'قوة الواي فاي مباشرة، أندرويد بس'],
+  channel_finder: ['محلل القنوات', 'أنسب قناة للواي فاي، أندرويد بس'],
+  ping_monitor: ['مراقب زمن الاستجابة', 'ثبات الاتصال بالراوتر والإنترنت'],
+  device_history: ['سجل الأجهزة', 'كل جهاز دخل الشبكة وإمتى'],
+  network_tools: ['أدوات الشبكة', 'Ping و Traceroute و DNS وفحص المنافذ'],
+  wake_device: ['التشغيل عن بُعد', 'Wake-on-LAN'],
   contact: ['تواصل معنا', 'استقبال رسائل جديدة من الأبلكيشن'],
+  router_controls: ['التحكم في الراوتر', 'المفتاح الرئيسي. اقفله لو تحديث راوتر عمل مشكلة. اللي محظور أو موقوف فعلًا يفضل ينفع يترجع'],
+  pause_bedtime: ['إيقاف الإنترنت ووقت النوم', 'في صفحة كل جهاز'],
+  block_devices: ['حظر الأجهزة', 'زر «حظر من الواي فاي» في صفحة الجهاز'],
+  approved_only: ['الأجهزة المعتمدة فقط', 'محدش يدخل الشبكة غير بموافقة'],
+  stop_strangers: ['بطاقة «امنع الغرباء»', 'بتعرض وضع الأجهزة المعتمدة في أول شاشة'],
+  wifi_changes: ['تعديل الواي فاي', 'الاسم وكلمة المرور والإخفاء والنطاقات وعدد الأجهزة'],
+  restart_router: ['إعادة تشغيل الراوتر', 'في الإعدادات. مالوش علاقة بالمفتاح الرئيسي'],
 };
 
 const whoUpdates = (latest: string, min: string) => {
@@ -36,6 +47,7 @@ export function Control() {
   const set = (key: string, value: string) => { setSaved(false); setEdits((e) => ({ ...e, [key]: value })); };
   const flag = (key: string) => ({ on: v[key] === 'true', onChange: (on: boolean) => set(key, String(on)) });
   const text = { lang, onLang: setLang, values: v, set, errors };
+  const feature = (f: (typeof features)[number]) => <Toggle key={f} label={featureNames[f][0]} help={featureNames[f][1]} {...flag(`feature_${f}`)} />;
   const special = config.params.filter((p) => p.conditions > 0 && p.key in live).map((p) => p.key);
 
   async function save() {
@@ -94,10 +106,20 @@ export function Control() {
           {v.maintenance_on === 'true' && <TextInLanguages name="maintenance_message" label="رسالة الصيانة" {...text} />}
         </section>
       </div>
-      <section className="card form">
-        <h2>المميزات</h2>
-        {features.map((f) => <Toggle key={f} label={featureNames[f][0]} help={featureNames[f][1]} {...flag(`feature_${f}`)} />)}
-      </section>
+      <div className="duo">
+        <section className="card form">
+          <h2>الأدوات والتواصل</h2>
+          {toolFeatures.map(feature)}
+        </section>
+        <section className="card form">
+          <h2>الراوتر</h2>
+          {feature('router_controls')}
+          {v.feature_router_controls === 'true'
+            ? routerFeatures.map(feature)
+            : <p className="notice">الإيقاف والحظر والأجهزة المعتمدة وتعديل الواي فاي كلهم مقفولين. افتح المفتاح الرئيسي عشان تتحكم في كل واحد لوحده.</p>}
+          {feature('restart_router')}
+        </section>
+      </div>
       <div className={changed.length ? 'save' : 'save idle'}>
         <p role="status">{changed.length ? `${changed.length} تغيير لسه ما اتنشرش` : saved ? 'اتنشر' : config.changedAt ? `آخر نشر ${when(config.changedAt)}` : 'لسه ما نشرتش إعدادات'}</p>
         {changed.length > 0 && <button type="button" className="btn quiet" onClick={() => setEdits({})}>الغي</button>}

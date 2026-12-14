@@ -48,9 +48,22 @@ An open app asks at most once an hour, so a change can take that long to arrive.
 | --- | --- |
 | `feature_speed_test` | The speed test card |
 | `feature_network_tools` | Ping, traceroute, DNS and port scan |
-| `feature_daily_report` | The daily report; a notification that leads to it opens the tools tab |
-| `feature_router_controls` | Blocking, device time limits, and changing the Wi-Fi. What is already blocked or locked can still be undone |
+| `feature_daily_report` | The daily report |
+| `feature_signal_monitor` | The signal monitor (Android) |
+| `feature_channel_finder` | The Wi-Fi channel tool (Android) |
+| `feature_ping_monitor` | The ping monitor |
+| `feature_device_history` | The device history |
+| `feature_wake_device` | Wake-on-LAN |
 | `feature_contact` | The contact form. Replies and the email address stay |
+| `feature_router_controls` | The five below, all at once. What is already blocked, paused or locked can still be undone |
+| `feature_pause_bedtime` | Pausing a device's internet, and its bedtime |
+| `feature_block_devices` | The button that blocks a device from the Wi-Fi |
+| `feature_approved_only` | Approved devices only, and the card that offers it |
+| `feature_stop_strangers` | Only the "Stop strangers" card on the devices tab |
+| `feature_wifi_changes` | The Wi-Fi name, password, hiding, bands, on/off and device limit |
+| `feature_restart_router` | Restarting the router, in Settings. It does not follow `feature_router_controls` |
+
+A notification that leads to a hidden tool opens the tools tab. Versions of the app from before 14 December 2026 know only `speed_test`, `network_tools`, `daily_report`, `router_controls` and `contact`.
 
 Everything is optional. A missing key means the default.
 

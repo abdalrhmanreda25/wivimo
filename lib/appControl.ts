@@ -15,7 +15,15 @@ const flag = (key: string, fallback: boolean): Key => ({ key, type: 'BOOLEAN', f
 const inEachLanguage = (key: string) => languages.map((l) => text(`${key}_${l}`));
 
 /** Features that can be switched off from here without a new release. */
-export const features = ['speed_test', 'network_tools', 'daily_report', 'router_controls', 'contact'] as const;
+export const toolFeatures = [
+  'speed_test', 'daily_report', 'signal_monitor', 'channel_finder', 'ping_monitor',
+  'device_history', 'network_tools', 'wake_device', 'contact',
+] as const;
+
+/** `router_controls` switches all of these off at once, whatever they say themselves. */
+export const routerFeatures = ['pause_bedtime', 'block_devices', 'approved_only', 'stop_strangers', 'wifi_changes'] as const;
+
+export const features = [...toolFeatures, 'router_controls', ...routerFeatures, 'restart_router'] as const;
 
 export const controlKeys: Key[] = [
   text('android_latest_version'),

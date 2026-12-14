@@ -40,7 +40,7 @@ const en = {
   blocks: [
     {
       shot: 'devices',
-      alt: 'Wivimo device list showing eight devices, with one marked as new',
+      alt: 'Wivimo first screen asking whether you know a new device, above the device list',
       title: 'Know every name on the list',
       body: 'See what is connected, give devices names you’ll recognise, and check when each one first appeared.',
       points: ['New devices are marked', 'Wi-Fi band, signal and IP address', 'First and last seen'],
@@ -54,10 +54,10 @@ const en = {
     },
     {
       shot: 'profile',
-      alt: 'Wivimo profile of a child’s iPad with a bedtime set and some apps blocked',
+      alt: 'Wivimo profile of a child’s iPad with a bedtime set',
       title: 'Give the kids’ iPad a bedtime',
       body: 'Choose the hours when a device has no internet, or pause it now and resume it later.',
-      points: ['Daily bedtime for each device', 'Pause and resume the internet', 'Block chosen apps and sites on your Wi-Fi'],
+      points: ['Daily bedtime for each device', 'Pause and resume the internet', 'The device stays on your Wi-Fi while its internet is paused'],
       note: 'Works with the ZTE H188A.',
     },
     {
@@ -99,7 +99,7 @@ const en = {
     beta: 'Beta',
     yes: 'Yes',
     no: 'No',
-    rows: ['Find devices', 'Speed test and network tools', 'Block and allow devices', 'Approved devices only', 'Change Wi-Fi name and password', 'Turn 2.4 or 5 GHz on and off', 'Restart the router', '3-minute window for a new device', 'Pause, bedtime and app blocking', 'Daily report'],
+    rows: ['Find devices', 'Speed test and network tools', 'Block and allow devices', 'Approved devices only', 'Change Wi-Fi name and password', 'Turn 2.4 or 5 GHz on and off', 'Restart the router', '3-minute window for a new device', 'Pause and bedtime', 'Daily report'],
     note: 'Other routers include TP-Link and Huawei. OpenWrt and MikroTik controls are in beta and have not been tested on a real router yet.',
     help: 'Get help with setup',
   },
@@ -141,7 +141,7 @@ const ar: typeof en = {
   blocks: [
     {
       shot: 'devices',
-      alt: 'قائمة الأجهزة في Wivimo وبها ثمانية أجهزة، أحدها جديد',
+      alt: 'الشاشة الأولى في Wivimo تسأل هل تعرف جهازًا جديدًا، وتحتها قائمة الأجهزة',
       title: 'اعرف كل جهاز في القائمة',
       body: 'شاهد الأجهزة المتصلة، وأعطِ كل جهاز اسمًا تعرفه، واطّلع على وقت ظهوره لأول مرة.',
       points: ['تمييز الأجهزة الجديدة', 'نطاق الواي فاي وقوة الإشارة وعنوان IP', 'أول وآخر ظهور'],
@@ -155,10 +155,10 @@ const ar: typeof en = {
     },
     {
       shot: 'profile',
-      alt: 'صفحة آيباد الأطفال في Wivimo وبها وقت نوم محدد وبعض التطبيقات المحظورة',
+      alt: 'صفحة آيباد الأطفال في Wivimo وبها وقت نوم محدد',
       title: 'وقت نوم لآيباد الأطفال',
       body: 'حدد الساعات التي ينقطع فيها الإنترنت عن الجهاز، أو أوقفه الآن وأعده لاحقًا.',
-      points: ['وقت نوم يومي لكل جهاز', 'إيقاف الإنترنت مؤقتًا وإعادته', 'حظر تطبيقات ومواقع تختارها على شبكتك'],
+      points: ['وقت نوم يومي لكل جهاز', 'إيقاف الإنترنت مؤقتًا وإعادته', 'يبقى الجهاز متصلًا بالواي فاي أثناء إيقاف الإنترنت عنه'],
       note: 'تعمل هذه الميزة مع ZTE H188A.',
     },
     {
@@ -200,7 +200,7 @@ const ar: typeof en = {
     beta: 'تجريبي',
     yes: 'نعم',
     no: 'لا',
-    rows: ['العثور على الأجهزة', 'اختبار السرعة وأدوات الشبكة', 'حظر الأجهزة والسماح لها', 'الأجهزة الموافق عليها فقط', 'تغيير اسم الشبكة وكلمة المرور', 'تشغيل وإيقاف نطاق 2.4 أو 5 جيجاهرتز', 'إعادة تشغيل الراوتر', 'فتح الشبكة 3 دقائق لجهاز جديد', 'إيقاف الإنترنت ووقت النوم وحظر التطبيقات', 'التقرير اليومي'],
+    rows: ['العثور على الأجهزة', 'اختبار السرعة وأدوات الشبكة', 'حظر الأجهزة والسماح لها', 'الأجهزة الموافق عليها فقط', 'تغيير اسم الشبكة وكلمة المرور', 'تشغيل وإيقاف نطاق 2.4 أو 5 جيجاهرتز', 'إعادة تشغيل الراوتر', 'فتح الشبكة 3 دقائق لجهاز جديد', 'إيقاف الإنترنت مؤقتًا ووقت النوم', 'التقرير اليومي'],
     note: 'تشمل الأجهزة الأخرى TP-Link وHuawei. التحكم في OpenWrt وMikroTik ما زال تجريبيًا ولم يُختبر بعد على راوتر حقيقي.',
     help: 'احصل على مساعدة في الإعداد',
   },
