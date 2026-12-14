@@ -5,7 +5,7 @@ export const languages = ['en', 'ar', 'fr'] as const;
 export type AppLang = (typeof languages)[number];
 
 /** Pages a notification can open in the app. */
-export const pushPages = ['devices', 'wifi', 'tools', 'settings', 'report', 'signal', 'channels', 'history', 'contact'] as const;
+export const pushPages = ['devices', 'wifi', 'tools', 'settings', 'report', 'signal', 'channels', 'history', 'kids', 'contact'] as const;
 
 export const topicFor = (lang: AppLang) => `lang_${lang}`;
 
@@ -16,7 +16,7 @@ const inEachLanguage = (key: string) => languages.map((l) => text(`${key}_${l}`)
 
 /** Features that can be switched off from here without a new release. */
 export const toolFeatures = [
-  'speed_test', 'daily_report', 'signal_monitor', 'channel_finder', 'ping_monitor',
+  'speed_test', 'kids_protection', 'daily_report', 'signal_monitor', 'channel_finder', 'ping_monitor',
   'device_history', 'network_tools', 'wake_device', 'contact',
 ] as const;
 

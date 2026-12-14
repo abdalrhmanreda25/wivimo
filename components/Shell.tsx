@@ -4,7 +4,7 @@ import { copy } from '@/content/copy';
 import { href, type Lang, type Page } from '@/lib/site';
 import { Dock } from './Appearance';
 
-const links = ['features', 'support', 'contact', 'privacy'] as const;
+const links = ['features', 'kids', 'support', 'contact', 'privacy'] as const;
 
 /** `lead` sits on the coloured header, `children` on the sheet below it, as in the app. */
 export function Shell({ lang, page, lead, children }: { lang: Lang; page: Page; lead?: ReactNode; children?: ReactNode }) {

@@ -4,7 +4,7 @@ export default function EnPrivacy() {
   return (
     <>
 <h1>Privacy policy</h1>
-<p className="soft">For the Wivimo app (Wivimo - Wi-Fi Guard). Effective 13 December 2026.</p>
+<p className="soft">For the Wivimo app (Wivimo - Wi-Fi Guard). Effective 14 December 2026.</p>
 <div className="card"><p><strong>In short:</strong> Wivimo has no accounts, ads or analytics. The developer does not receive your router password, your device list or your location. The app keeps its data on your phone and connects directly to your router.</p></div>
 <h2>What the app keeps on your phone</h2>
 <ul>
@@ -18,6 +18,7 @@ export default function EnPrivacy() {
 <ul>
 <li><strong>Your router and home network:</strong> to sign in, find devices and make the changes you ask for. Your admin password is sent only to your router. Some routers do not support encrypted connections, so on those the sign-in travels unencrypted inside your home network.</li>
 <li><strong>Cloudflare:</strong> the speed test exchanges test data with Cloudflare's speed servers, and the ping tools contact Cloudflare's 1.1.1.1 address. Like any internet service, Cloudflare can see your public IP address. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+<li><strong>A test address, only when you tap “Check this phone”:</strong> Kids protection looks up nudity.testcategory.com, an address kept by Cloudflare for testing filters. No adult site is opened, and we don't receive the result. The same check on this website also contacts cloudflare.com.</li>
 <li><strong>Google Firebase, for app settings:</strong> each time it opens, the app asks Firebase Remote Config about new versions, announcements and features that are switched off. Google receives an ID for this installation of the app and basic details such as the app version, your phone's language and your IP address.</li>
 <li><strong>Google Firebase, for notifications, only if you turn them on (Android):</strong> we send news and tips through Firebase Cloud Messaging. It uses the same kind of ID and details, and the language you use in the app. We do not receive your router password, device list or location through Firebase. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.</li>
 <li><strong>This website, only if you sent us a message from the app:</strong> the app asks it for our replies, using the random ID of each message.</li>

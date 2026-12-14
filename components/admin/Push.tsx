@@ -11,7 +11,7 @@ type Text = { title: string; body: string };
 
 const pageNames: Record<(typeof pushPages)[number], string> = {
   devices: 'الأجهزة', wifi: 'الواي فاي', tools: 'الأدوات', settings: 'الإعدادات', report: 'التقرير اليومي',
-  signal: 'قوة الإشارة', channels: 'قنوات الواي فاي', history: 'سجل الأجهزة', contact: 'تواصل معنا',
+  signal: 'قوة الإشارة', channels: 'قنوات الواي فاي', history: 'سجل الأجهزة', kids: 'حماية الأطفال', contact: 'تواصل معنا',
 };
 const blank = (): Record<AppLang, Text> => ({ en: { title: '', body: '' }, ar: { title: '', body: '' }, fr: { title: '', body: '' } });
 const whole = (t: Text) => Boolean(t.title.trim() && t.body.trim());

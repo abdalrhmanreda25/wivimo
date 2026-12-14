@@ -7,6 +7,7 @@ import { useConfig } from './useConfig';
 
 const featureNames: Record<(typeof features)[number], [string, string]> = {
   speed_test: ['اختبار السرعة', 'قياس التحميل والرفع'],
+  kids_protection: ['حماية الأطفال', 'فحص حجب المواقع الإباحية وخطوات تفعيله على موبايل الطفل'],
   daily_report: ['التقرير اليومي', 'الانقطاعات والأجهزة الجديدة'],
   signal_monitor: ['مراقب الإشارة', 'قوة الواي فاي مباشرة، أندرويد بس'],
   channel_finder: ['محلل القنوات', 'أنسب قناة للواي فاي، أندرويد بس'],

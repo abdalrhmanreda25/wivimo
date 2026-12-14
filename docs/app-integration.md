@@ -48,6 +48,7 @@ An open app asks at most once an hour, so a change can take that long to arrive.
 | --- | --- |
 | `feature_speed_test` | The speed test card |
 | `feature_network_tools` | Ping, traceroute, DNS and port scan |
+| `feature_kids_protection` | The "Kids protection" page: the adult-site check and the steps for a child's phone |
 | `feature_daily_report` | The daily report |
 | `feature_signal_monitor` | The signal monitor (Android) |
 | `feature_channel_finder` | The Wi-Fi channel tool (Android) |

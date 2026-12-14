@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export type Lang = 'en' | 'ar';
-export type Page = '' | 'features' | 'support' | 'contact' | 'privacy';
+export type Page = '' | 'features' | 'kids' | 'support' | 'contact' | 'privacy';
 
 const origin = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'wivimo.vercel.app'}`;
 

@@ -38,6 +38,13 @@ export function Home({ lang }: { lang: Lang }) {
         <Phone lang={lang} shot="devices" alt={t.night.alt} full />
       </section>
       <section className="keep wrap">
+        <h2>{t.kids.title}</h2>
+        <div>
+          <p>{t.kids.body}</p>
+          <p><Link className="more" href={href(lang, 'kids')}>{t.kids.link}</Link></p>
+        </div>
+      </section>
+      <section className="keep wrap">
         <h2>{t.privacy.title}</h2>
         <div>
           <p>{t.privacy.body}</p>

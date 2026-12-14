@@ -6,8 +6,8 @@ const config: NextConfig = {
   // Each language has its own root layout, so the 404 page needs its own file.
   experimental: { globalNotFound: true },
   redirects: async () => [
-    { source: '/:page(features|privacy|support|contact).html', destination: '/:page', permanent: true },
-    { source: '/ar/:page(features|privacy|support|contact).html', destination: '/ar/:page', permanent: true },
+    { source: '/:page(features|kids|privacy|support|contact).html', destination: '/:page', permanent: true },
+    { source: '/ar/:page(features|kids|privacy|support|contact).html', destination: '/ar/:page', permanent: true },
   ],
   headers: async () => [
     {

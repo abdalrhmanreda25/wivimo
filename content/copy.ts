@@ -4,7 +4,7 @@ export type Shot = 'devices' | 'wifi' | 'profile' | 'speed' | 'report';
 type Block = { shot: Shot; alt: string; title: string; body: string; points: string[]; note?: string };
 
 const en = {
-  nav: { features: 'Features', support: 'Support', contact: 'Contact', privacy: 'Privacy' },
+  nav: { features: 'Features', kids: 'Kids protection', support: 'Support', contact: 'Contact', privacy: 'Privacy' },
   skip: 'Skip to content',
   home: 'Wivimo home',
   otherLang: 'العربية',
@@ -13,6 +13,7 @@ const en = {
   meta: {
     home: ['Wivimo - Wi-Fi Guard', 'See who is on your home Wi-Fi, block devices you don’t know and test your internet speed.'],
     features: ['Features', 'What Wivimo does, and which features work with your router.'],
+    kids: ['Kids protection', 'Check if adult sites are blocked on your child’s phone, and how to block them.'],
     support: ['Support', 'Setup help and answers for the Wivimo app.'],
     contact: ['Contact', 'How to contact the Wivimo team.'],
     privacy: ['Privacy policy', 'How the Wivimo app handles your information.'],
@@ -81,6 +82,18 @@ const en = {
     title: 'Make it yours',
     body: 'The app has four colour styles, each with its own icon, in light or dark mode. Pick one to see it here. Wivimo speaks English, Arabic and French.',
   },
+  kids: {
+    title: 'Keep adult sites off your child’s phone',
+    body: 'Open one page on their phone to see if adult sites are blocked. If not, three steps fix it, and they make it harder for a VPN to get around.',
+    link: 'Check a phone',
+    button: 'Check this phone',
+    again: 'Check again',
+    checking: 'Checking…',
+    ask: ['Are adult sites blocked here?', 'We look up a safe test address. No adult site is opened.'],
+    on: ['Adult sites are blocked on this phone', 'The filter works in this browser, on the internet it is using now.'],
+    off: ['The filter is not on', 'Adult sites can open on this phone. Follow the steps below. On iPhone, this check doesn’t cover the Screen Time limit.'],
+    unknown: ['Couldn’t check', 'Make sure this phone is online, then try again.'],
+  },
   privacy: {
     title: 'What you see stays with you',
     body: 'Wivimo has no accounts, ads or analytics. Your router password is stored encrypted on your phone and sent only to your router.',
@@ -106,7 +119,7 @@ const en = {
 };
 
 const ar: typeof en = {
-  nav: { features: 'المميزات', support: 'الدعم', contact: 'تواصل معنا', privacy: 'الخصوصية' },
+  nav: { features: 'المميزات', kids: 'حماية الأطفال', support: 'الدعم', contact: 'تواصل معنا', privacy: 'الخصوصية' },
   skip: 'انتقل إلى المحتوى',
   home: 'الصفحة الرئيسية لتطبيق Wivimo',
   otherLang: 'English',
@@ -114,6 +127,7 @@ const ar: typeof en = {
   meta: {
     home: ['Wivimo - حارس الواي فاي', 'اعرف المتصلين بشبكة الواي فاي في منزلك، واحظر الأجهزة الغريبة، وقِس سرعة الإنترنت.'],
     features: ['المميزات', 'ما يقدمه Wivimo، والمميزات التي تعمل مع الراوتر لديك.'],
+    kids: ['حماية الأطفال', 'افحص هل المواقع الإباحية محجوبة على هاتف طفلك، واعرف كيف تحجبها.'],
     support: ['الدعم', 'خطوات الإعداد وإجابات الأسئلة الشائعة عن تطبيق Wivimo.'],
     contact: ['تواصل معنا', 'كيف تتواصل مع فريق Wivimo.'],
     privacy: ['سياسة الخصوصية', 'كيف يتعامل تطبيق Wivimo مع معلوماتك.'],
@@ -181,6 +195,18 @@ const ar: typeof en = {
     alt: 'قائمة الأجهزة في Wivimo بالنمط الذي اخترته',
     title: 'اختر الشكل الذي يناسبك',
     body: 'في التطبيق أربعة أنماط ألوان، لكل منها أيقونة خاصة، بوضع فاتح أو داكن. اختر نمطًا لتراه هنا. ويتوفر Wivimo بالعربية والإنجليزية والفرنسية.',
+  },
+  kids: {
+    title: 'احجب المواقع الإباحية عن هاتف طفلك',
+    body: 'افتح صفحة واحدة على هاتفه لتعرف هل المواقع الإباحية محجوبة. وإن لم تكن، فثلاث خطوات تكفي لحجبها وتصعّب تجاوز الحجب عبر VPN.',
+    link: 'افحص هاتفًا',
+    button: 'افحص هذا الهاتف',
+    again: 'افحص مرة أخرى',
+    checking: 'جارٍ الفحص…',
+    ask: ['هل المواقع الإباحية محجوبة هنا؟', 'نبحث عن عنوان تجربة آمن، ولا نفتح أي موقع إباحي.'],
+    on: ['المواقع الإباحية محجوبة على هذا الهاتف', 'الحجب يعمل في هذا المتصفح، على الإنترنت الذي يستخدمه الآن.'],
+    off: ['الحجب غير مفعّل', 'يمكن فتح المواقع الإباحية على هذا الهاتف. اتبع الخطوات بالأسفل. على iPhone، لا يشمل هذا الفحص قيود مدة استخدام الجهاز.'],
+    unknown: ['تعذّر الفحص', 'تأكد من اتصال هذا الهاتف بالإنترنت، ثم حاول مرة أخرى.'],
   },
   privacy: {
     title: 'ما تراه يبقى لديك',
